@@ -1,6 +1,6 @@
-# Grouper r41 data and permissions
+# Grouper r42 data and permissions
 
-Grouper is an experimental local messaging companion, not an encrypted messaging service. There is no Grouper backend, analytics endpoint, advertising SDK or user-account login in the reviewed r41 code. This documents the application itself, not the separate operating system, mobile carrier, GitHub, or native applications.
+Grouper is an experimental local messaging companion, not an encrypted messaging service. There is no Grouper backend, analytics endpoint, advertising SDK or user-account login in the reviewed r42 code. This documents the application itself, not the separate operating system, mobile carrier, GitHub, or native applications.
 
 ## On-device data
 
@@ -38,3 +38,5 @@ Report only synthetic or redacted information in public issues. Do not share pri
 Revision 39’s conversation viewport anchor is transient in-process state using already-loaded native event or local attempt identity. It adds no storage, telemetry, upload or transport.
 
 Revision 41 persists an app-private attempt UUID, intended own number and recipient roster, attachment flag, available historical account/roster and subscription hash, and a fixed submission diagnostic with each new outbox attempt. These serve local continuity investigation; no raw subscriber ID, message PDU or carrier response is added. Existing outbox data is not backfilled or removed. The explicit History check reads only the latest new attempt and bounded read-only stock history evidence. It reports fixed categories, not message bodies, native IDs, tokens, subscriber IDs or phone numbers. No stock writes, read report emission, diagnostic upload, additional permissions or automatic transmission.
+
+Revision 42 adds fixed transient route-failure categories and a bounded one-time cellular connection recovery during a user-initiated MMS attempt, only before possible request issuance and after confirmed session cleanup. It preserves the existing private attempt and transaction; no background resend or new carrier route. The expanded History check scans bounded native conversation evidence read-only and reports categories without raw stored addresses, IDs or content. No expanded permissions or native history writeback.

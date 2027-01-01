@@ -1,6 +1,6 @@
 # Grouper: compatibility and known limitations
 
-Last reviewed: January 1, 2027. Applies to public experimental release 0.2.13-r38. Revision-specific statements will be updated when new releases have actually been tested.
+Last reviewed: January 1, 2027. Applies to experimental release 0.2.13-r39, with physical evidence from earlier revisions. Revision-specific statements will be updated when new releases have actually been tested.
 
 Grouper is an independent native group MMS companion for the Commodore Callback 8020. It is not a carrier activation tool, a replacement operating system, a stock Messages patch, or an official Commodore/Jolla product.
 
@@ -64,7 +64,7 @@ We deliberately distinguish vendor statements, our own physical handset testing,
 - **Engineering evidence:** Current Grouper's direct MMS endpoint and HTTP path are fixed for the tested T-Mobile route. [Sailfish's MMS settings guide][7] explains that carrier-provided MMS access-point settings can differ. [AT&T's own APN guidance][8] specifies an MMS server and proxy for relevant devices. The [Android open-source APN catalog][9] shows different Verizon MMS endpoint and context configurations. These are evidence for researching carrier-specific routes, not permission to change APNs or a proven Callback configuration. We have not verified ordinary app access to the precise context on non-T-Mobile Callback devices.
 - **What remains unverified:** Network and plan variants, roaming, large/new group permutations, delivery receipts, full stock integration, clean-install and every firmware/layout combination, and the next revision's physical behavior. Community reports will be added only with dated source links, precise scope and evidence labels. A report that only calls or SMS work will never be entered as a successful MMS test.
 
-Known r38 usability issue: the newest message is not always shown when initially opening a conversation. A revision 39 navigation correction is in development and has not been released.
+Known r38 usability issue: the newest message is not always shown when initially opening a conversation. Revision 39 is intended to correct this, preserve the reading position and provide a way to jump back to the latest message. Real handset validation remains outstanding.
 
 ## Safe first checks and reporting
 

@@ -34,3 +34,5 @@ The Help & diagnostics page shows only coarse local readiness, app revision, las
 ## Support
 
 Report only synthetic or redacted information in public issues. Do not share private conversations, names, contact numbers, SIM/device identifiers, images, network credentials, logs with personal data, or the update signing private key. We cannot guarantee privacy or compatibility behavior of the OS, carrier or third-party services.
+
+Revision 39’s conversation viewport anchor is transient in-process state using already-loaded native event or local attempt identity. It adds no storage, telemetry, upload or transport.

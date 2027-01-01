@@ -1,4 +1,4 @@
-Grouper 0.2.13 revision 34 - third-party notices
+Grouper 0.2.13 revision 36 - third-party notices
 
 The accompanying GPL-2.0-only program incorporates the following unmodified public sources.
 

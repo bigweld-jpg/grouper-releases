@@ -4,7 +4,7 @@ A native group messaging companion for the Commodore Callback 8020, built for Sa
 
 Grouper is an independent, experimental community project addressing the phone's group MMS limitations. It uses the existing SIM, carrier MMS service and phone history. There is no Grouper relay, account, subscription or advertising service. Normal carrier messaging and data charges may apply.
 
-**Current test release: 0.2.13, revision 34 (ARM64).** Tested on a Callback 8020 using T-Mobile in the United States. This is early software, not an official Commodore or Jolla product or a replacement for the system Messages application. Do not rely on it as your only means of receiving important messages.
+**Current test release: 0.2.13, revision 36 (ARM64).** Tested on a Callback 8020 using T-Mobile in the United States. This is early software, not an official Commodore or Jolla product or a replacement for the system Messages application. Do not rely on it as your only means of receiving important messages.
 
 ## What it does
 
@@ -27,7 +27,9 @@ Grouper is an independent, experimental community project addressing the phone's
 
 In Grouper open **Style > About & updates**, choose **Source: Online**, and choose **Check online**. A newer compatible signed release can be downloaded and handed to the native installer, which you must confirm. No unattended installation. An equal or older signed revision will not install. The current updater does not support automatic signing-key rotation, and a future incompatible release series may require a manual upgrade.
 
-At this release, a real phone has successfully upgraded over a signed local feed and reached the empty online release feed. Full online asset transfer and installation are still being validated. If online updating fails, use the local recovery method or an independently verified official release RPM via the normal installer.
+A real Callback has successfully upgraded over a signed local feed through revision 35, then authenticated the older public release online without downgrading. Revision 36 is the first newer online-installation pilot. The complete download/install via GitHub is not yet handset-proven.
+
+If you are still on revision 34, its GitHub redirect bug requires a signed LAN update or a verified project RPM installed normally as a one-time bridge. Revision 35 can check the corrected online route. After a confirmed installation, a running older executable must be reopened to activate the new code. Revision 36 refreshes the package-file revision on returning to the app and opening About & updates, and distinguishes that marker from the running revision; it does not claim that an installer handoff completed the transaction.
 
 Download only from [Grouper Releases](https://github.com/bigweld-jpg/grouper-releases/releases). Do not share or install repackaged binaries from unofficial sources. Every release includes the exact RPM for that revision, its signed update manifest, and a corresponding source archive. The package is not signed by Commodore or Jolla; the Grouper manifest signature is a separate project authenticity check.
 

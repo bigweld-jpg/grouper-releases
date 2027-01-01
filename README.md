@@ -1,2 +1,42 @@
-# grouper-releases
-Grouper for the Callback 8020 - release distribution. No packages published yet.
+# Grouper
+
+A native group messaging companion for the Commodore Callback 8020, built for Sailfish OS.
+
+Grouper is an independent, experimental community project addressing the phone's group MMS limitations. It uses the existing SIM, carrier MMS service and phone history. There is no Grouper relay, account, subscription or advertising service. Normal carrier messaging and data charges may apply.
+
+**Current test release: 0.2.13, revision 34 (ARM64).** Tested on a Callback 8020 using T-Mobile in the United States. This is early software, not an official Commodore or Jolla product or a replacement for the system Messages application. Do not rely on it as your only means of receiving important messages.
+
+## What it does
+
+- Displays recently available native SMS and MMS conversations, including groups, in one inbox.
+- Sends direct and group MMS using the carrier's mobile data route, supports photos, and can explicitly retry a definitely unsubmitted text.
+- Offers conversation titles, pins, drafts, search, local unread state, message previews and adjustable appearance.
+- Provides a contact-name import through the native People sharing workflow where direct contact access is unavailable.
+- Lets you check for signed updates online, with a signed local-network recovery option.
+
+## Before installing
+
+- This RPM targets the ARM64 Callback 8020 running Sailfish OS. Other phones, OS versions and carriers are not supported or verified. Grouper's direct MMS transport is specific to T-Mobile US.
+- Obtain the revision's ARM64 RPM from the official project release page on a computer and transfer the file using a method supported by your phone. Use the platform's normal, user-controlled RPM installer. If the platform refuses to install it, stop; do not root the phone or bypass its security protections.
+- Install updates over the existing package rather than uninstalling first. Package name: `callback-group-inbox-20d`. Uninstalling or resetting app data may lose Grouper-local messages, settings and drafts.
+- On first launch, enter this phone's own US/Canada number, then Save number. Receive a complete native group MMS before trying to create a new group, since the app uses recent incoming subscription evidence. The new-group page requires 2–8 distinct supported numbers.
+- Direct SMS uses **SMS in Messages**, which opens a draft in the system Messages app. Complete sending there. Grouper does not send SMS itself.
+- Grouper's outgoing MMS attempts are stored locally; they do not necessarily appear in stock Messages. Stock incoming/outgoing history is only shown where readable and unambiguous. Carrier acceptance is not proof that every recipient received the message.
+
+## Getting updates
+
+In Grouper open **Style > About & updates**, choose **Source: Online**, and choose **Check online**. A newer compatible signed release can be downloaded and handed to the native installer, which you must confirm. No unattended installation. An equal or older signed revision will not install. The current updater does not support automatic signing-key rotation, and a future incompatible release series may require a manual upgrade.
+
+At this release, a real phone has successfully upgraded over a signed local feed and reached the empty online release feed. Full online asset transfer and installation are still being validated. If online updating fails, use the local recovery method or an independently verified official release RPM via the normal installer.
+
+Download only from [Grouper Releases](https://github.com/bigweld-jpg/grouper-releases/releases). Do not share or install repackaged binaries from unofficial sources. Every release includes the exact RPM for that revision, its signed update manifest, and a corresponding source archive. The package is not signed by Commodore or Jolla; the Grouper manifest signature is a separate project authenticity check.
+
+## Data and reporting
+
+The app uses the phone's existing history where the OS permits read-only access, and maintains its own local data. See [PRIVACY.md](PRIVACY.md) in the source archive or the included release documentation for details. Do not post message text, screenshots containing names/numbers, phone identifiers, real attachments, private keys, or carrier account information in public issues. Report revision, OS, carrier, coarse network condition and the exact non-sensitive error label.
+
+## Source and credits
+
+This project is developed with substantial AI-assisted coding and review, directed and tested on physical hardware by its human maintainer. Automated tests and human testing complement each other; neither makes the project production-ready.
+
+Project source is distributed under GNU GPL v2 only (GPL-2.0-only). Vendored components retain their original license notices. See the corresponding source archive for the license, source, build instructions, tests, and third-party notices. Platform dependencies are supplied separately by the Sailfish OS/SDK providers. Commodore, Callback, Jolla, Sailfish OS and T-Mobile are used descriptively; no affiliation or endorsement is claimed.

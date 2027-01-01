@@ -1,0 +1,34 @@
+# Grouper r34 data and permissions
+
+Grouper is an experimental local messaging companion, not an encrypted messaging service. There is no Grouper backend, analytics endpoint, advertising SDK or user-account login in the reviewed r34 code. This documents the application itself, not the separate operating system, mobile carrier, GitHub, or native applications.
+
+## On-device data
+
+- Grouper reads available recent stock communication history through the existing OS permission and a read-only SQLite connection. It does not write the stock Messages database. The app's own database stores its own number, exact group members, locally submitted text/captions and send-attempt state; private app storage also holds imported name labels, drafts, titles, pins, mute and local-unread settings, and the saved local updater address.
+- Contact name matching uses phone/contact access when available. A People vCard share is previewed and requires explicit saving of accepted name/number labels. The app does not upload contacts to a Grouper service.
+- Image selection and history viewers read permitted image data for the selected conversation or attachment; visible thumbnails use bounded in-memory providers. Any photo explicitly sent through MMS leaves the device via the carrier. The app does not need arbitrary file access.
+- Local app data is not an independently encrypted vault. Someone with access to the unlocked phone or app storage may be able to see it. Protect the phone and do not assume data survives uninstall or reset.
+- Optional local SMS alerts and login activation are controlled in Alerts; they can expose alert information in the OS event/notification interface. Stock Messages notification behavior is not controlled by Grouper.
+
+## Network activity
+
+- Explicit direct/group MMS submission uses the existing mobile data route to the T-Mobile US carrier MMS endpoint. The carrier sees the recipient roster and payload needed to deliver it. That carrier transaction uses standard MMS over HTTP on the carrier route; it is not end-to-end encrypted. SMS composition handoff uses stock Messages, and normal carrier charges may apply.
+- A user-initiated online update checks the fixed public Grouper Releases GitHub address using HTTPS, and can fetch signed metadata and a verified RPM. GitHub and its release CDN receive ordinary network/request metadata such as IP address, user-agent and requested asset. No message, contact or SIM data is included in the update request. The updater does not use an account, cookies or automatic background polling.
+- A user-initiated local check accesses the saved/entered private IPv4 host over HTTP on port 8765. The manifest signature and RPM SHA-256 are verified before a user-controlled native installer handoff. Local-network HTTP itself is not encrypted; access is intended for a trusted private network.
+- The explicit cellular diagnostic can perform DNS and TCP reachability checks to the same carrier endpoint without an MMS payload. It uses a temporary ConnMan session and does not toggle the phone's global Wi-Fi or mobile-data settings.
+
+## Requested Sailjail permissions
+
+| Permission | Purpose |
+| --- | --- |
+| CommunicationHistory | Read stock SMS/MMS history where allowed |
+| Internet | Carrier MMS, explicit diagnostics and signed update retrieval |
+| Pictures | Select photos and display permitted conversation image parts |
+| MediaIndexing | Use supported native image/media selection |
+| Contacts | Resolve available native contact labels; fallback to explicit share |
+
+The normal application additionally uses Qt/Sailfish system interfaces for local UI, notifications and SMS composer handoff. Its optional login service is conditional on the app's own opt-in marker. It does not request root, install a daemon with elevated privileges, or silently install updates.
+
+## Support
+
+Report only synthetic or redacted information in public issues. Do not share private conversations, names, contact numbers, SIM/device identifiers, images, network credentials, logs with personal data, or the update signing private key. We cannot guarantee privacy or compatibility behavior of the OS, carrier or third-party services.

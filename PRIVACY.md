@@ -1,6 +1,6 @@
-# Grouper r40 data and permissions
+# Grouper r41 data and permissions
 
-Grouper is an experimental local messaging companion, not an encrypted messaging service. There is no Grouper backend, analytics endpoint, advertising SDK or user-account login in the reviewed r40 code. This documents the application itself, not the separate operating system, mobile carrier, GitHub, or native applications.
+Grouper is an experimental local messaging companion, not an encrypted messaging service. There is no Grouper backend, analytics endpoint, advertising SDK or user-account login in the reviewed r41 code. This documents the application itself, not the separate operating system, mobile carrier, GitHub, or native applications.
 
 ## On-device data
 
@@ -36,3 +36,5 @@ The Help & diagnostics page shows only coarse local readiness, app revision, las
 Report only synthetic or redacted information in public issues. Do not share private conversations, names, contact numbers, SIM/device identifiers, images, network credentials, logs with personal data, or the update signing private key. We cannot guarantee privacy or compatibility behavior of the OS, carrier or third-party services.
 
 Revision 39’s conversation viewport anchor is transient in-process state using already-loaded native event or local attempt identity. It adds no storage, telemetry, upload or transport.
+
+Revision 41 persists an app-private attempt UUID, intended own number and recipient roster, attachment flag, available historical account/roster and subscription hash, and a fixed submission diagnostic with each new outbox attempt. These serve local continuity investigation; no raw subscriber ID, message PDU or carrier response is added. Existing outbox data is not backfilled or removed. The explicit History check reads only the latest new attempt and bounded read-only stock history evidence. It reports fixed categories, not message bodies, native IDs, tokens, subscriber IDs or phone numbers. No stock writes, read report emission, diagnostic upload, additional permissions or automatic transmission.

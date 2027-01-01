@@ -1,10 +1,10 @@
-# Grouper r37 data and permissions
+# Grouper r38 data and permissions
 
-Grouper is an experimental local messaging companion, not an encrypted messaging service. There is no Grouper backend, analytics endpoint, advertising SDK or user-account login in the reviewed r37 code. This documents the application itself, not the separate operating system, mobile carrier, GitHub, or native applications.
+Grouper is an experimental local messaging companion, not an encrypted messaging service. There is no Grouper backend, analytics endpoint, advertising SDK or user-account login in the reviewed r38 code. This documents the application itself, not the separate operating system, mobile carrier, GitHub, or native applications.
 
 ## On-device data
 
-- Grouper reads available recent stock communication history through the existing OS permission and a read-only SQLite connection. It does not write the stock Messages database. The app's own database stores its own number, exact group members, locally submitted text/captions and send-attempt state; private app storage also holds imported name labels, drafts, titles, pins, mute and local-unread settings, and the saved local updater address and independent reading-display preferences.
+- Grouper reads available recent stock communication history through the existing OS permission and a read-only SQLite connection. It does not write the stock Messages database. The app's own database stores its own number, exact group members, locally submitted text/captions and send-attempt state; private app storage also holds imported name labels, drafts, titles, pins, mute and local-unread settings, and the saved local updater address and independent reading-display and message-layout preferences.
 - Contact name matching uses phone/contact access when available. A People vCard share is previewed and requires explicit saving of accepted name/number labels. The app does not upload contacts to a Grouper service.
 - Image selection and history viewers read permitted image data for the selected conversation or attachment; visible thumbnails use bounded in-memory providers. Any photo explicitly sent through MMS leaves the device via the carrier. The app does not need arbitrary file access.
 - Local app data is not an independently encrypted vault. Someone with access to the unlocked phone or app storage may be able to see it. Protect the phone and do not assume data survives uninstall or reset.
@@ -28,6 +28,8 @@ Grouper is an experimental local messaging companion, not an encrypted messaging
 | Contacts | Resolve available native contact labels; fallback to explicit share |
 
 The normal application additionally uses Qt/Sailfish system interfaces for local UI, notifications and SMS composer handoff. Its optional login service is conditional on the app's own opt-in marker. It does not request root, install a daemon with elevated privileges, or silently install updates.
+
+The Help & diagnostics page shows only coarse local readiness, app revision, last ordinary history-read availability and explicit network-check results. It makes no automatic diagnostic request, includes no personal identifiers or message content, and does not upload a report.
 
 ## Support
 

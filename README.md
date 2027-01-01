@@ -6,6 +6,14 @@ Grouper is an independent, experimental community project addressing the phone's
 
 **Current test release: 0.2.13, revision 38 (ARM64).** Tested on a Callback 8020 using T-Mobile in the United States. This is early software, not an official Commodore or Jolla product or a replacement for the system Messages application. Do not rely on it as your only means of receiving important messages.
 
+## Compatibility: read before downloading
+
+**Grouper cannot activate a SIM, transfer a number, unlock a carrier-rejected phone, enable VoLTE or fix missing cellular service.** It needs an already working, properly provisioned Callback and eligible incoming MMS history. Working calls or SMS alone do not prove MMS works.
+
+As of January 1, 2027, [Commodore's compatibility page](https://commodore.net/callback/compatibility/) lists Commodore Mobile and T-Mobile-based networks; AT&T and Verizon network approval is still pending. Grouper has been physically tested on **T-Mobile US** only. Commodore Mobile, individual MVNOs, AT&T, Verizon and international carriers have not been verified for Grouper's direct MMS transport. This is not a blanket promise or denial of basic phone service on a particular plan.
+
+Read the [compatibility and known limitations guide](COMPATIBILITY.md) for the carrier matrix, what the vendor has stated, what we've actually tested on the handset, community observations, permission constraints, and why SMS handoff and incomplete history mirroring remain. It also explains what Grouper cannot do and how to report useful, redacted testing results.
+
 ## What it does
 
 - Displays recently available native SMS and MMS conversations, including groups, in one inbox.
@@ -27,7 +35,7 @@ Grouper is an independent, experimental community project addressing the phone's
 
 In Grouper open **Style > About & updates**, choose **Source: Online**, and choose **Check online**. A newer compatible signed release can be downloaded and handed to the native installer, which you must confirm. No unattended installation. An equal or older signed revision will not install. The current updater does not support automatic signing-key rotation, and a future incompatible release series may require a manual upgrade.
 
-The maintainer reported successful signed local upgrades through revision 35 and successful signed online upgrades to revisions 36 and 37 on a real Callback 8020. Revision 38 adds optional message layouts, setup guidance and diagnostics; its physical layout and setup flow require handset testing.
+The maintainer reported successful signed local upgrades through revision 35 and successful signed online upgrades to revisions 36 and 37 on a real Callback 8020. Revision 38 adds optional message layouts, setup guidance and diagnostics. The maintainer reported that r38 worked properly on the handset and preferred Panels; other variations and first-run setup still require further handset testing. Revision 38 has a known initial conversation-position problem; the correction is being tested for the next release.
 
 If you are still on revision 34, its GitHub redirect bug requires a signed LAN update or a verified project RPM installed normally as a one-time bridge. Revision 35 can check the corrected online route. After a confirmed installation, a running older executable must be reopened to activate the new code. Revision 36 refreshes the package-file revision on returning to the app and opening About & updates, and distinguishes that marker from the running revision; it does not claim that an installer handoff completed the transaction.
 

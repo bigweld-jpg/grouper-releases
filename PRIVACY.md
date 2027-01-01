@@ -1,6 +1,6 @@
-# Grouper r38 data and permissions
+# Grouper r40 data and permissions
 
-Grouper is an experimental local messaging companion, not an encrypted messaging service. There is no Grouper backend, analytics endpoint, advertising SDK or user-account login in the reviewed r38 code. This documents the application itself, not the separate operating system, mobile carrier, GitHub, or native applications.
+Grouper is an experimental local messaging companion, not an encrypted messaging service. There is no Grouper backend, analytics endpoint, advertising SDK or user-account login in the reviewed r40 code. This documents the application itself, not the separate operating system, mobile carrier, GitHub, or native applications.
 
 ## On-device data
 
@@ -29,7 +29,7 @@ Grouper is an experimental local messaging companion, not an encrypted messaging
 
 The normal application additionally uses Qt/Sailfish system interfaces for local UI, notifications and SMS composer handoff. Its optional login service is conditional on the app's own opt-in marker. It does not request root, install a daemon with elevated privileges, or silently install updates.
 
-The Help & diagnostics page shows only coarse local readiness, app revision, last ordinary history-read availability and explicit network-check results. It makes no automatic diagnostic request, includes no personal identifiers or message content, and does not upload a report.
+The Help & diagnostics page shows only coarse local readiness, app revision, last ordinary history-read availability and explicit network-check results. It makes no automatic diagnostic request, includes no personal identifiers or message content, and does not upload a report. Revision 40 adds an explicit Carrier check: it reads bounded existing ConnMan cellular service Type/State/Name values, reduces the provider name to a fixed label or unclear category, and requests only root oFono interface metadata without starting the service. SIM identity, APN properties, credentials, and modem/context enumeration are not requested; access and compatibility remain unverified. The result is volatile. Copy report explicitly places only the coarse result, revision and readiness categories on the system clipboard. No automatic upload; review before sharing.
 
 ## Support
 

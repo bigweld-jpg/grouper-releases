@@ -1,6 +1,6 @@
-# Grouper r43 data and permissions
+# Grouper r44 data and permissions
 
-Grouper is an experimental local messaging companion, not an encrypted messaging service. There is no Grouper backend, analytics endpoint, advertising SDK or user-account login in the reviewed r43 code. This documents the application itself, not the separate operating system, mobile carrier, GitHub, or native applications.
+Grouper is an experimental local messaging companion, not an encrypted messaging service. There is no Grouper backend, analytics endpoint, advertising SDK or user-account login in the reviewed r44 code. This documents the application itself, not the separate operating system, mobile carrier, GitHub, or native applications.
 
 ## On-device data
 
@@ -42,3 +42,5 @@ Revision 41 persists an app-private attempt UUID, intended own number and recipi
 Revision 42 adds fixed transient route-failure categories and a bounded one-time cellular connection recovery during a user-initiated MMS attempt, only before possible request issuance and after confirmed session cleanup. It preserves the existing private attempt and transaction; no background resend or new carrier route. The expanded History check scans bounded native conversation evidence read-only and reports categories without raw stored addresses, IDs or content. No expanded permissions or native history writeback.
 
 Revision 43 splits the previous generic native-history ambiguity label into fixed categories for competing or malformed conversation records and existing scan bounds. The diagnostic continues to read the latest recorded attempt only, with a bounded read-only stock-history query; it does not send, synchronize, write native records, upload diagnostics, expose raw identifiers or verify the current SIM. No permissions, storage schema, updater trust or carrier transport changes.
+
+Revision 44 adds bounded aggregate comparisons of competing matching native conversations. Counts reflect a completed roster scan; the follow-up comparison is capped at 16 candidates and 512 eligible MMS events. It reports historical binding, incoming envelope projection and pending read-report observations where available. Native identifiers and header fields stay in query scope; no message bodies, timestamps, attachment contents or raw identities are exposed or used to select a thread. Incoming categories may overlap. No stock writes, merge, retransmission, new permissions or current SIM proof. The report is volatile and local.
